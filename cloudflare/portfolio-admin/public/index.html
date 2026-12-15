@@ -132,19 +132,57 @@ async function api(url, opt = {}) {
   return j
 }
 
+function textField(label, key, value) {
+  return '<label>' + label + '<input data-k="' + key + '" value="' + esc(value) + '"></label>';
+}
+
+function listField(label, key, values) {
+  return '<label>' + label + '<textarea data-list="' + key + '">' +
+    esc((values || []).join('\n')) + '</textarea></label>';
+}
+
 function render() {
-  $('#items').innerHTML = data.map((p, i) => '<fieldset data-i="' + i + '"><legend>' + esc(p.title) + '</legend>' + (p.image ? '<img src="' + esc(p.image) + '" alt="Cover preview">' : '') + '<label>Title<input data-k="title" value="' + esc(p.title) + '"></label><label>Unique ID<input data-k="id" value="' + esc(p.id) + '"></label><label>Description<textarea data-k="description">' + esc(p.description) + '</textarea></label><label>Cover image URL or local path<input data-k="image" value="' + esc(p.image) + '"></label><label>GIF or hover image URL/path<input data-k="gif" value="' + esc(p.gif) + '"></label><label>Gameplay / presentation video URL<input data-k="gameplay" value="' + esc(p.gameplay) + '"></label><label>Links (one HTTPS URL per line)<textarea data-list="links">' + esc((p.links || []).join('\n')) + '</textarea></label><label>Screenshots (one HTTPS URL per line)<textarea data-list="screenshots">' + esc((p.screenshots || []).join('\n')) + '</textarea></label><label>Status<input data-k="status" value="' + esc(p.status) + '"></label><label>Role<input data-k="role" value="' + esc(p.role) + '"></label><label><input type="checkbox" data-k="featured" ' + (p.featured ? 'checked' : '') + ' style="width:auto"> Feature on home</label><p><button data-up>Move up</button> <button data-down>Move down</button> <button data-remove>Remove</button></p></fieldset>').join('');
-  $('#items').querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', change));
-  $('#items').querySelectorAll('[data-up]').forEach(x => x.onclick = () => move(+x.closest('[data-i]').dataset.i, -1));
-  $('#items').querySelectorAll('[data-down]').forEach(x => x.onclick = () => move(+x.closest('[data-i]').dataset.i, 1));
+  $('#items').innerHTML = data.map((p, i) => {
+    const fields = [
+      textField('Title', 'title', p.title),
+      textField('Unique ID', 'id', p.id),
+      '<label>Description<textarea data-k="description">' + esc(p.description) + '</textarea></label>',
+      textField('Cover image URL or local path', 'image', p.image),
+      textField('GIF or hover image URL/path', 'gif', p.gif),
+      textField('Gameplay / presentation video URL', 'gameplay', p.gameplay),
+      listField('Links (one HTTPS URL per line)', 'links', p.links),
+      listField('Screenshots (one HTTPS URL per line)', 'screenshots', p.screenshots),
+      textField('Status', 'status', p.status),
+      textField('Role', 'role', p.role),
+      '<label><input type="checkbox" data-k="featured" ' +
+        (p.featured ? 'checked' : '') + ' style="width:auto"> Feature on home</label>'
+    ].join('');
+    const image = p.image ? '<img src="' + esc(p.image) + '" alt="Cover preview">' : '';
+    const actions = [
+      '<button data-up>Move up</button>',
+      '<button data-down>Move down</button>',
+      '<button data-remove>Remove</button>'
+    ].join(' ');
+    return '<fieldset data-i="' + i + '"><legend>' + esc(p.title) + '</legend>' +
+      image + fields + '<p>' + actions + '</p></fieldset>';
+  }).join('');
+
+  $('#items').querySelectorAll('input,textarea').forEach(el =>
+    el.addEventListener('input', change)
+  );
+  $('#items').querySelectorAll('[data-up]').forEach(x =>
+    x.onclick = () => move(+x.closest('[data-i]').dataset.i, -1)
+  );
+  $('#items').querySelectorAll('[data-down]').forEach(x =>
+    x.onclick = () => move(+x.closest('[data-i]').dataset.i, 1)
+  );
   $('#items').querySelectorAll('[data-remove]').forEach(x => x.onclick = () => {
     data.splice(+x.closest('[data-i]').dataset.i, 1);
     render();
-    preview()
+    preview();
   });
-  preview()
+  preview();
 }
-
 function change(e) {
   let f = e.target.closest('[data-i]'),
     p = data[+f.dataset.i],
@@ -163,7 +201,17 @@ function move(i, d) {
 }
 
 function preview() {
-  $('#preview').innerHTML = '<strong>Preview: ' + data.filter(x => x.featured).map(x => esc(x.title)).join(' · ') + '</strong><div>' + data.slice(0, 6).map(x => x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(x.title) + '">' : '').join('') + '</div><small>Reordering here sets the catalogue order. Only featured entries appear on the home page.</small>'
+  const featured = data.filter(x => x.featured)
+    .map(x => esc(x.title))
+    .join(' · ');
+  const images = data.slice(0, 6).map(x => x.image
+    ? '<img src="' + esc(x.image) + '" alt="' + esc(x.title) + '">'
+    : '').join('');
+  $('#preview').innerHTML = [
+    '<strong>Home preview: ', featured, '</strong>',
+    '<div>', images, '</div>',
+    '<small>Reordering here sets the catalogue order. Only featured entries appear on the home page.</small>'
+  ].join('');
 }
 $('#add').onclick = () => {
   data.push({

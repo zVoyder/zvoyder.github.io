@@ -110,20 +110,6 @@
     "gif": "assets/images/gifs/VUDK.gif"
   },
   {
-    "id": "hover--1995-remake",
-    "title": "Hover! 1995 Remake",
-    "description": "Hover! 1995 Remake - Gamelab.",
-    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/Hover--1995-Remake",
-    "featured": false,
-    "status": "",
-    "role": "",
-    "gameplay": "",
-    "links": [
-      "https://github.com/zVoyder/Hover--1995-Remake"
-    ],
-    "screenshots": []
-  },
-  {
     "id": "pangremake",
     "title": "Pang Remake",
     "description": "Arcade remake of Pang (Buster Bros.) (1989).",
@@ -180,20 +166,6 @@
     "screenshots": []
   },
   {
-    "id": "pvz-prototype",
-    "title": "Plants vs. Zombies Prototype",
-    "description": "Prototype remake of Plants vs. Zombies.",
-    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/PVZ-Prototype",
-    "featured": false,
-    "status": "",
-    "role": "",
-    "gameplay": "",
-    "links": [
-      "https://github.com/zVoyder/PVZ-Prototype"
-    ],
-    "screenshots": []
-  },
-  {
     "id": "red-princess-platformer",
     "title": "Red Princess",
     "description": "A platformer inspired by Jump King.",
@@ -222,18 +194,23 @@
     "screenshots": []
   },
   {
-    "id": "basicrpg",
-    "title": "BasicRPG",
-    "description": "A text adventure inspired by Zork, currently in development.",
-    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/BasicRPG",
+    "id": "ekylios",
+    "title": "Ekylios",
+    "description": "A turn-based roguelike RPG set in a dungeon. Build a hero with point-buy stats or random generation, fight increasingly difficult monsters, and buy equipment and upgrades between floors.",
+    "image": "https://img.itch.zone/aW1nLzIzNDM4NDg0LnBuZw==/original/skoVks.png",
     "featured": false,
-    "status": "",
+    "status": "Released",
     "role": "",
     "gameplay": "",
     "links": [
+      "https://zvoyder.itch.io/ekylios",
       "https://github.com/zVoyder/BasicRPG"
     ],
-    "screenshots": []
+    "screenshots": [
+      "https://img.itch.zone/aW1nLzIzNDM4NDM0LnBuZw==/original/dvwwlu.png",
+      "https://img.itch.zone/aW1nLzIzNDM4NDI3LnBuZw==/original/%2BGzwFZ.png"
+    ],
+    "gif": ""
   },
   {
     "id": "candycrush-remake",

@@ -71,7 +71,13 @@
       m = document.createElement('div');
       m.id = 'project-preview';
       m.className = 'portfolio-modal';
-      m.innerHTML = '<div class="portfolio-modal-backdrop" data-close></div><section class="portfolio-modal-box" role="dialog" aria-modal="true" aria-labelledby="preview-title"><button class="portfolio-modal-close" aria-label="Close" data-close>×</button><div id="preview-body"></div></section>';
+      m.innerHTML = [
+        '<div class="portfolio-modal-backdrop" data-close></div>',
+        '<section class="portfolio-modal-box" role="dialog" aria-modal="true"',
+        ' aria-labelledby="preview-title">',
+        '<button class="portfolio-modal-close" aria-label="Close" data-close>×</button>',
+        '<div id="preview-body"></div></section>'
+      ].join('');
       document.body.append(m);
       m.addEventListener('click', e => {
         if (e.target.hasAttribute('data-close')) close()
@@ -82,9 +88,33 @@
     }
     const yt = p.gameplay && p.gameplay.includes('youtube.com/embed/'),
       ytSrc = yt ? p.gameplay + (p.gameplay.includes('?') ? '&' : '?') + 'autoplay=1' : '';
-    const body = m.querySelector('#preview-body'),
-      media = p.gameplay && p.gameplay.includes('.mp4') ? '<video controls autoplay playsinline class="preview-media" poster="' + esc(p.screenshots?.[0] || p.image) + '"><source src="' + esc(p.gameplay) + '" type="video/mp4"></video>' : yt ? '<iframe class="preview-media" src="' + esc(ytSrc) + '" title="' + esc(p.title) + ' gameplay" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : (p.screenshots || []).length ? '<div class="preview-gallery">' + p.screenshots.map(u => '<img src="' + esc(u) + '" alt="' + esc(p.title) + ' gameplay screenshot">').join('') + '</div>' : '';
-    body.innerHTML = '<h2 id="preview-title">' + esc(p.title) + '</h2>' + media + '<p>' + esc(p.description) + '</p>' + (p.role ? '<p><strong>Role:</strong> ' + esc(p.role) + '</p>' : '') + (p.status ? '<p><strong>Status:</strong> ' + esc(p.status) + '</p>' : '') + '<div class="preview-links">' + (p.links || []).map(u => '<a class="button fnd-out" href="' + esc(u) + '" target="_blank" rel="noopener">' + (u.includes('github') ? 'GitHub repository' : u.includes('steampowered') ? 'View on Steam' : 'Project link') + '</a>').join(' ') + '</div>';
+    const body = m.querySelector('#preview-body');
+    let media = '';
+    if (p.gameplay && p.gameplay.includes('.mp4')) {
+      media = '<video controls autoplay playsinline class="preview-media" poster="' +
+        esc(p.screenshots?.[0] || p.image) + '"><source src="' + esc(p.gameplay) +
+        '" type="video/mp4"></video>';
+    } else if (yt) {
+      media = '<iframe class="preview-media" src="' + esc(ytSrc) + '" title="' +
+        esc(p.title) + ' gameplay" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    } else if ((p.screenshots || []).length) {
+      media = '<div class="preview-gallery">' + p.screenshots.map(u =>
+        '<img src="' + esc(u) + '" alt="' + esc(p.title) + ' gameplay screenshot">'
+      ).join('') + '</div>';
+    }
+    const links = (p.links || []).map(u => {
+      const label = u.includes('github') ? 'GitHub repository' :
+        u.includes('steampowered') ? 'View on Steam' : 'Project link';
+      return '<a class="button fnd-out" href="' + esc(u) +
+        '" target="_blank" rel="noopener">' + label + '</a>';
+    }).join(' ');
+    body.innerHTML = [
+      '<h2 id="preview-title">', esc(p.title), '</h2>', media,
+      '<p>', esc(p.description), '</p>',
+      p.role ? '<p><strong>Role:</strong> ' + esc(p.role) + '</p>' : '',
+      p.status ? '<p><strong>Status:</strong> ' + esc(p.status) + '</p>' : '',
+      '<div class="preview-links">', links, '</div>'
+    ].join('');
     m.classList.add('open');
     document.body.classList.add('no-scroll');
     const v = m.querySelector('video');

@@ -180,7 +180,11 @@ async function makePR(r, e) {
   }, 400, e);
   let ids = new Set();
   for (let p of a) {
-    if (!p || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id || '') || ids.has(p.id) || !p.title || p.title.length > 120 || typeof p.description !== 'string' || typeof p.featured !== 'boolean' || !Array.isArray(p.links) || !Array.isArray(p.screenshots)) return reply({
+    const invalid = !p || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(p.id || '') ||
+      ids.has(p.id) || !p.title || p.title.length > 120 ||
+      typeof p.description !== 'string' || typeof p.featured !== 'boolean' ||
+      !Array.isArray(p.links) || !Array.isArray(p.screenshots);
+    if (invalid) return reply({
       error: 'Project fields invalid'
     }, 400, e);
     ids.add(p.id);

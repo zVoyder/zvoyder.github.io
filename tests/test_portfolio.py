@@ -23,6 +23,24 @@ class PortfolioTests(unittest.TestCase):
             p = next(x for x in DATA if x['id'] == ident)
             self.assertFalse(p['featured'])
 
+    def test_selected_catalogue_excludes_removed_titles_and_keeps_counts(self):
+        catalogue = [p for p in DATA if p['id'] != 'astart-pathfinding']
+        titles = {p['title'] for p in catalogue}
+        self.assertNotIn('Hover! 1995 Remake', titles)
+        self.assertNotIn('Plants vs. Zombies Prototype', titles)
+        self.assertIn('Ekylios', titles)
+        self.assertNotIn('BasicRPG', titles)
+        self.assertEqual(len(catalogue), 15)
+        self.assertEqual(sum(p['id'] in {'vuedk', 'vudk'} for p in catalogue), 2)
+        self.assertEqual(sum(p['id'] not in {'vuedk', 'vudk'} for p in catalogue), 13)
+
+    def test_ekylios_has_verified_store_and_repository_links(self):
+        project = next(x for x in DATA if x['id'] == 'ekylios')
+        self.assertIn('https://zvoyder.itch.io/ekylios', project['links'])
+        self.assertIn('https://github.com/zVoyder/BasicRPG', project['links'])
+        self.assertEqual(len(project['screenshots']), 2)
+        self.assertEqual(project['gameplay'], '')
+
     def test_templates_use_shared_data_and_responsive_interactions(self):
         js = (ROOT / 'assets/js/projects.js').read_text(encoding='utf-8-sig')
         css = (ROOT / 'assets/css/elements.css').read_text(encoding='utf-8-sig')
