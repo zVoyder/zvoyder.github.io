@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+ <meta charset="utf-8"/>
+ <meta content="width=device-width,initial-scale=1" name="viewport"/>
+ <title>
+  Portfolio editor
+ </title>
+ <style>
+  body {
+    font: 16px system-ui;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: #111827;
+    color: #f9fafb
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    padding: .6rem;
+    border-radius: .4rem;
+    border: 1px solid #64748b
+}
+
+button {
+    cursor: pointer;
+    background: #2563eb;
+    color: #fff
+}
+
+input,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    margin: .25rem 0 1rem
+}
+
+.toolbar {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: #111827;
+    padding: .5rem 0;
+    z-index: 4
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem
+}
+
+fieldset {
+    border: 1px solid #64748b;
+    border-radius: .6rem;
+    background: #1f2937;
+    padding: 1rem
+}
+
+fieldset img {
+    max-width: 100%;
+    max-height: 160px;
+    object-fit: cover
+}
+
+small {
+    color: #cbd5e1
+}
+
+.preview {
+    background: #222;
+    padding: 1rem;
+    margin: 1rem 0
+}
+
+.preview img {
+    max-width: 180px;
+    margin: .3rem
+}
+ </style>
+ <h1>
+  Portfolio editor
+ </h1>
+ <p id="user">
+  Checking sign-in…
+ </p>
+ <nav class="toolbar">
+  <button id="add">
+   Add project
+  </button>
+  <button id="save">
+   Create pull request
+  </button>
+  <button id="logout">
+   Sign out
+  </button>
+ </nav>
+ <p id="msg" role="status">
+  Loading project list…
+ </p>
+ <div class="preview" id="preview">
+ </div>
+ <main class="grid" id="items">
+ </main>
+ <script>
+  let data = [],
+  csrf = '';
+const $ = s => document.querySelector(s),
+  esc = s => String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  } [c]));
+async function api(url, opt = {}) {
+  let r = await fetch(url, {
+      credentials: 'same-origin',
+      ...opt,
+      headers: {
+        ...(opt.headers || {}),
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrf
+      }
+    }),
+    j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(j.error || 'Request failed');
+  return j
+}
+
+function render() {
+  $('#items').innerHTML = data.map((p, i) => '<fieldset data-i="' + i + '"><legend>' + esc(p.title) + '</legend>' + (p.image ? '<img src="' + esc(p.image) + '" alt="Cover preview">' : '') + '<label>Title<input data-k="title" value="' + esc(p.title) + '"></label><label>Unique ID<input data-k="id" value="' + esc(p.id) + '"></label><label>Description<textarea data-k="description">' + esc(p.description) + '</textarea></label><label>Cover image URL or local path<input data-k="image" value="' + esc(p.image) + '"></label><label>GIF or hover image URL/path<input data-k="gif" value="' + esc(p.gif) + '"></label><label>Gameplay / presentation video URL<input data-k="gameplay" value="' + esc(p.gameplay) + '"></label><label>Links (one HTTPS URL per line)<textarea data-list="links">' + esc((p.links || []).join('\n')) + '</textarea></label><label>Screenshots (one HTTPS URL per line)<textarea data-list="screenshots">' + esc((p.screenshots || []).join('\n')) + '</textarea></label><label>Status<input data-k="status" value="' + esc(p.status) + '"></label><label>Role<input data-k="role" value="' + esc(p.role) + '"></label><label><input type="checkbox" data-k="featured" ' + (p.featured ? 'checked' : '') + ' style="width:auto"> Feature on home</label><p><button data-up>Move up</button> <button data-down>Move down</button> <button data-remove>Remove</button></p></fieldset>').join('');
+  $('#items').querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', change));
+  $('#items').querySelectorAll('[data-up]').forEach(x => x.onclick = () => move(+x.closest('[data-i]').dataset.i, -1));
+  $('#items').querySelectorAll('[data-down]').forEach(x => x.onclick = () => move(+x.closest('[data-i]').dataset.i, 1));
+  $('#items').querySelectorAll('[data-remove]').forEach(x => x.onclick = () => {
+    data.splice(+x.closest('[data-i]').dataset.i, 1);
+    render();
+    preview()
+  });
+  preview()
+}
+
+function change(e) {
+  let f = e.target.closest('[data-i]'),
+    p = data[+f.dataset.i],
+    k = e.target.dataset.k;
+  if (k === 'featured') p[k] = e.target.checked;
+  else if (k) p[k] = e.target.value;
+  if (e.target.dataset.list) p[e.target.dataset.list] = e.target.value.split('\n').map(s => s.trim()).filter(Boolean);
+  preview()
+}
+
+function move(i, d) {
+  let j = i + d;
+  if (j < 0 || j >= data.length) return;
+  [data[i], data[j]] = [data[j], data[i]];
+  render()
+}
+
+function preview() {
+  $('#preview').innerHTML = '<strong>Preview: ' + data.filter(x => x.featured).map(x => esc(x.title)).join(' · ') + '</strong><div>' + data.slice(0, 6).map(x => x.image ? '<img src="' + esc(x.image) + '" alt="' + esc(x.title) + '">' : '').join('') + '</div><small>Reordering here sets the catalogue order. Only featured entries appear on the home page.</small>'
+}
+$('#add').onclick = () => {
+  data.push({
+    id: 'new-project-' + Date.now(),
+    title: 'New project',
+    description: '',
+    image: '',
+    gif: '',
+    gameplay: '',
+    links: [],
+    screenshots: [],
+    status: '',
+    role: '',
+    featured: false
+  });
+  render()
+};
+$('#save').onclick = async () => {
+  try {
+    $('#msg').textContent = 'Creating a GitHub pull request…';
+    let r = await api('/api/projects/pr', {
+      method: 'POST',
+      body: JSON.stringify({
+        projects: data
+      })
+    });
+    $('#msg').innerHTML = 'Pull request created: <a target="_blank" rel="noopener" href="' + esc(r.url) + '">Open PR #' + r.number + '</a>'
+  } catch (e) {
+    $('#msg').textContent = e.message
+  }
+};
+$('#logout').onclick = async () => {
+  try {
+    await api('/auth/logout', {
+      method: 'POST',
+      body: '{}'
+    })
+  } finally {
+    location.href = '/auth/login'
+  }
+};
+(async () => {
+  try {
+    let s = await api('/api/session');
+    csrf = s.csrf;
+    $('#user').textContent = 'Signed in as ' + s.login;
+    let x = await api('/api/projects');
+    data = x.projects;
+    render();
+    $('#msg').textContent = 'Changes are proposed in a new pull request. Review it before merging.'
+  } catch (e) {
+    $('#msg').textContent = e.message
+  }
+})();
+ </script>
+</html>
