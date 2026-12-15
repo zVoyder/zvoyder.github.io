@@ -118,6 +118,8 @@
                     customizable dismemberment system and a responsive weapon system. I also worked extensively
                     on the UI and overall project architecture, ensuring scalability and reusability across systems.
 
+                    I also worked on AI behavior using GOAP (Goal-Oriented Action Planning).
+
                     Throughout the project, I expanded my personal development framework, refining existing modules and
                     integrating new features to support complex gameplay mechanics.</p>
             </div>
@@ -421,52 +423,7 @@
     <!-- Works Section -->
     <div class="section">
         <div class="container d-flex justify-content-center">
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center align-items-stretch w-100">
-                <div class="col d-flex justify-content-center">
-                    <div class="card project-card flex-fill" onclick="window.location.href='#project-1'"
-                         style="cursor:pointer;">
-                        <img src="assets/images/Projects/TNE-Cover.jpg" data-gif="assets/images/gifs/TNE.gif"
-                             alt="Project 1" class="project-img">
-                        <div class="card-content project-card">
-                            <h2>THE NEGATIVE EDGE</h2>
-                            <p>The Negative Edge is a fast-paced third-person arena shooter where you battle through
-                                dystopian arenas, combining brutal action with RPG progression and strategic inventory
-                                management.</p>
-                            <a href="#project-1" class="button fnd-out">Find out more<span
-                                    class="material-symbols-outlined">arrow_right_alt</span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col d-flex justify-content-center">
-                    <div class="card project-card flex-fill" onclick="window.location.href='#project-2'"
-                         style="cursor:pointer;">
-                        <img src="assets/images/Projects/Weabot-Cover.png" data-gif="assets/images/gifs/Weabot.gif"
-                             alt="Project 2" class="project-img">
-                        <div class="card-content project-card">
-                            <h2>Weabot</h2>
-                            <p>Weabot is a puzzle exploration game where you play as a drone that can hack and control
-                                robots with unique abilities to solve environmental challenges and uncover hidden
-                                secrets.</p>
-                            <a href="#project-2" class="button fnd-out">Find out more<span class="material-symbols-outlined">arrow_right_alt</span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col d-flex justify-content-center">
-                    <div class="card project-card flex-fill" onclick="window.location.href='#project-3'"
-                         style="cursor:pointer;">
-                        <img src="assets/images/Projects/Self-Cover.png" data-gif="assets/images/gifs/Self.gif"
-                             alt="Project 3" class="project-img">
-                        <div class="card-content project-card">
-                            <h2>Self</h2>
-                            <p>Self is a psychological horror game in which the protagonist is trapped in a mysterious,
-                                unsettling experience, relentlessly pursued by an unseen entity bent on thwarting his
-                                every move.</p>
-                            <a href="#project-3" class="button fnd-out">Find out more<span
-                                    class="material-symbols-outlined">arrow_right_alt</span></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="featured-projects" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center align-items-stretch w-100"></div>
         </div>
 
         <div class="container d-flex justify-content-center mt-5">
@@ -596,6 +553,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.37/fullpage.min.js"
         crossorigin="anonymous"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/projects.js"></script>
 <script src="assets/js/elements.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {

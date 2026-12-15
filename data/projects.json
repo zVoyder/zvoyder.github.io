@@ -1,0 +1,243 @@
+[
+  {
+    "id": "negative-edge",
+    "title": "THE NEGATIVE EDGE",
+    "description": "A fast-paced third-person arena shooter with RPG progression and tactical inventory management.",
+    "image": "assets/images/Projects/TNE-Cover.jpg",
+    "gif": "assets/images/gifs/TNE.gif",
+    "featured": true,
+    "panel": "project-1",
+    "status": "In Development",
+    "role": "Gameplay Programmer",
+    "gameplay": "https://www.youtube.com/embed/yvKbqzjRhRY?rel=0",
+    "links": [
+      "https://eventhorizonschool.itch.io/the-negative-edge"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "golem-rumble",
+    "title": "Golem Rumble",
+    "description": "A 1v1 arena brawler where shamans summon golems through magical masks and fight alongside them.",
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4461610/f8acd326fab2de282345b28f3c0f926dd9241da2/header.jpg?t=1776156069",
+    "featured": true,
+    "status": "",
+    "role": "",
+    "gameplay": "https://video.akamai.steamstatic.com/store_trailers/4461610/1661466115/e3e236005b5815a8e31f169fe258bd7e66fe4ac8/1774961580/microtrailer.mp4",
+    "links": [
+      "https://store.steampowered.com/app/4461610/Golem_Rumble/"
+    ],
+    "screenshots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4461610/34421497ebd901031d4ad34aad67bd85d48af160/ss_34421497ebd901031d4ad34aad67bd85d48af160.1920x1080.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4461610/553fc6a689e49a294910725bb9c2f2030aa1a51f/ss_553fc6a689e49a294910725bb9c2f2030aa1a51f.1920x1080.jpg",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4461610/0689d227177d61bf099b41aef0bbfd1749db50f0/ss_0689d227177d61bf099b41aef0bbfd1749db50f0.1920x1080.jpg"
+    ],
+    "gif": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4461610/34421497ebd901031d4ad34aad67bd85d48af160/ss_34421497ebd901031d4ad34aad67bd85d48af160.1920x1080.jpg?t=1776156069"
+  },
+  {
+    "id": "weabot",
+    "title": "WeBot",
+    "description": "A puzzle exploration game where a drone hacks robots with unique abilities to solve environmental challenges.",
+    "image": "assets/images/Projects/Weabot-Cover.png",
+    "gif": "assets/images/gifs/Weabot.gif",
+    "featured": true,
+    "panel": "project-2",
+    "status": "",
+    "role": "Gameplay Programmer",
+    "gameplay": "https://www.youtube.com/embed/x59KTMV1R9E?rel=0",
+    "links": [
+      "https://github.com/TenseTeam/ProjectAI"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "self",
+    "title": "Self",
+    "description": "A psychological horror game where a ghost replays the protagonist’s past actions.",
+    "image": "assets/images/Projects/Self-Cover.png",
+    "gif": "assets/images/gifs/Self.gif",
+    "featured": false,
+    "panel": "project-3",
+    "status": "",
+    "role": "Gameplay Programmer",
+    "gameplay": "https://www.youtube.com/embed/VtV8eRi2Qdg?rel=0",
+    "links": [
+      "https://jacedxxm.itch.io/self",
+      "https://github.com/TenseTeam/ProjectHL"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "project-hadal",
+    "title": "Project H.A.D.A.L.",
+    "description": "Currently in development.",
+    "image": "",
+    "featured": false,
+    "status": "In development",
+    "role": "",
+    "gameplay": "",
+    "links": [],
+    "screenshots": []
+  },
+  {
+    "id": "vuedk",
+    "title": "VUEDK",
+    "description": "A modular Unreal Engine framework offering ready-to-use gameplay, UI, and utility systems.",
+    "image": "assets/images/Projects/VUEDK-Logo.png",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "https://www.youtube.com/embed/XoRlH_iZtQg?rel=0",
+    "links": [
+      "https://github.com/zVoyder/VUEDK"
+    ],
+    "screenshots": [],
+    "gif": "assets/images/gifs/VUEDK.gif"
+  },
+  {
+    "id": "vudk",
+    "title": "VUDK",
+    "description": "A modular Unity framework with reusable gameplay, UI, and utility systems.",
+    "image": "assets/images/Projects/VUDK-Logo.png",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "https://www.youtube.com/embed/nKKWHm9BEpI?rel=0",
+    "links": [
+      "https://github.com/zVoyder/VUDK"
+    ],
+    "screenshots": [],
+    "gif": "assets/images/gifs/VUDK.gif"
+  },
+  {
+    "id": "pangremake",
+    "title": "Pang Remake",
+    "description": "Arcade remake of Pang (Buster Bros.) (1989).",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/PangRemake",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/PangRemake"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "projectek",
+    "title": "ProjectEK",
+    "description": "Public GitHub game project.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/ProjectEK",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/ProjectEK"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "projectgemrusher",
+    "title": "ProjectGemRusher",
+    "description": "A small arcade game developed as a technical selection project for Unity, Windows and mobile.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/ProjectGemRusher",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/ProjectGemRusher"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "projecthamburger",
+    "title": "ProjectHamburger",
+    "description": "Remake of the mobile game Sandwich! by Popcore Games.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/ProjectHamburger",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/ProjectHamburger"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "red-princess-platformer",
+    "title": "Red Princess",
+    "description": "A platformer inspired by Jump King.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/Red-Princess-Platformer",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/Red-Princess-Platformer"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "superpongonline",
+    "title": "Super Pong Online",
+    "description": "A Pong remake with multiplayer features.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/SuperPongOnline",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/SuperPongOnline"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "ekylios",
+    "title": "Ekylios",
+    "description": "A turn-based roguelike RPG set in a dungeon. Build a hero with point-buy stats or random generation, fight increasingly difficult monsters, and buy equipment and upgrades between floors.",
+    "image": "https://img.itch.zone/aW1nLzIzNDM4NDg0LnBuZw==/original/skoVks.png",
+    "featured": false,
+    "status": "Released",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://zvoyder.itch.io/ekylios",
+      "https://github.com/zVoyder/BasicRPG"
+    ],
+    "screenshots": [
+      "https://img.itch.zone/aW1nLzIzNDM4NDM0LnBuZw==/original/dvwwlu.png",
+      "https://img.itch.zone/aW1nLzIzNDM4NDI3LnBuZw==/original/%2BGzwFZ.png"
+    ],
+    "gif": ""
+  },
+  {
+    "id": "candycrush-remake",
+    "title": "Candy Crush Remake",
+    "description": "Public GitHub project; description unavailable.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/CandyCrush-Remake",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/CandyCrush-Remake"
+    ],
+    "screenshots": []
+  },
+  {
+    "id": "astart-pathfinding",
+    "title": "A* Pathfinding",
+    "description": "A technical pathfinding demonstration; listed separately from games.",
+    "image": "https://opengraph.githubassets.com/portfolio/zVoyder/AStart-PathFinding",
+    "featured": false,
+    "status": "",
+    "role": "",
+    "gameplay": "",
+    "links": [
+      "https://github.com/zVoyder/AStart-PathFinding"
+    ],
+    "screenshots": []
+  }
+]

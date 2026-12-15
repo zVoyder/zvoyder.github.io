@@ -1,0 +1,17 @@
+name = "zvoyder-portfolio-admin"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+assets = { directory = "./public", binding = "ASSETS", run_worker_first = true }
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "SET_AFTER_KV_CREATION"
+
+[vars]
+GITHUB_OWNER = "zVoyder"
+GITHUB_REPO = "zvoyder.github.io"
+GITHUB_APP_ID = "SET_AFTER_GITHUB_APP_CREATION"
+GITHUB_INSTALLATION_ID = "SET_AFTER_INSTALLATION"
+OAUTH_CLIENT_ID = "SET_AFTER_OAUTH_APP_CREATION"
+ALLOWED_ORIGIN = "https://SET-WORKER-SUBDOMAIN.workers.dev"
