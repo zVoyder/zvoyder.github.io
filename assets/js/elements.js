@@ -1,7 +1,7 @@
 ﻿function setupProjectCardHover() {
     document.querySelectorAll('.project-card').forEach(card => {
         const img = card.querySelector('.project-img');
-        if (!img) return;
+        if (!img || !img.dataset.gif) return;
         card.addEventListener('mouseenter', () => {
             img.dataset.static = img.src;
             img.src = img.dataset.gif;

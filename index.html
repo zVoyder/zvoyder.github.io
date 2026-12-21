@@ -7,7 +7,7 @@
 
     <link rel="icon" href="assets/images/Logo/Logo_DF_NoBackground.png" type="image/png">
     <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/elements.css?v=original-cards-1">
+    <link rel="stylesheet" href="assets/css/elements.css?v=project-panels-1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <link rel="stylesheet"
@@ -108,8 +108,15 @@
 <div class="panel" id="project-1">
     <div class="panel__content">
         <a href="#Works" class="project-back-btn"><span class="material-symbols-outlined">arrow_left_alt</span> Go Back</a>
-        <iframe class="project-video" src="https://www.youtube.com/embed/yvKbqzjRhRY?autoplay=1&rel=0"
-                allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <h1 class="project-detail-title">Negative Edge</h1>
+        <div class="project-trailer">
+            <video class="project-detail-media" controls playsinline preload="none" poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257373667/ffa6757a6ad41ef02d4db68212360ac9ae78ad55/movie_600x337.jpg?t=1783771272" data-steam-hls="https://video.akamai.steamstatic.com/store_trailers/4825940/1582824589/446a985aab7908202947c34bfa779db693a597bb/1783606626/hls_264_master.m3u8?t=1783771272" aria-label="Negative Edge Demo gameplay trailer"></video>
+            <div class="project-trailer-actions">
+                <button class="button default-page-link" type="button" data-load-trailer>Play gameplay trailer</button>
+                <a class="button default-page-link" href="https://store.steampowered.com/app/4825940/Negative_Edge_Demo/" target="_blank" rel="noopener noreferrer">Watch on Steam</a>
+                <span class="project-trailer-status" role="status"></span>
+            </div>
+        </div>
         <div class="project-info-row">
             <div class="project-about">
                 <h4>About</h4>
@@ -136,7 +143,7 @@
                                rel="noopener noreferrer" aria-label="Play the Negative Edge demo on Steam" title="Play the Steam demo">
                                 <img src="assets/images/Logo/steam_logo.png" alt="Steam" class="logo-link project-logo-link">
                             </a>
-                            <a href="https://eventhorizonschool.itch.io/the-negative-edge" target="_blank">
+                            <a href="https://villains-studio.itch.io/the-negative-edge" target="_blank">
                                 <img src="assets/images/Logo/itch-logo.png" alt="Itch.io"
                                      class="logo-link project-logo-link">
                             </a>
@@ -145,6 +152,7 @@
                 </ul>
             </div>
         </div>
+        <h2 class="project-detail-contributions">What I implemented</h2>
         <div class="project-section">
             <div class="project-section-content">
                 <div class="project-section-title">RPG Systems – Stats, Inventory, Equipment</div>
@@ -216,12 +224,16 @@
                 </ul>
             </div>
         </div>
+
+        <section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Enemy AI & VGOAP</h3><ul><li>Built VGOAP, a data-driven goal-oriented action planning framework with multithreaded planning and reusable AI configuration.</li><li>Added dynamic action costs, goal priorities, and live debugging for goals and action plans.</li></ul></div></section>
+        <section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Gameplay UI & Architecture</h3><ul><li>Implemented gameplay UI and data handling for RPG progression, inventory, and combat systems.</li><li>Developed reusable gameplay modules and worked with design, art, and audio to integrate them.</li></ul></div></section>
     </div>
 </div>
 
 <div class="panel" id="project-2">
     <div class="panel__content">
         <a href="#Works" class="project-back-btn"><span class="material-symbols-outlined">arrow_left_alt</span> Go Back</a>
+        <h1 class="project-detail-title">WeBot</h1>
         <iframe class="project-video" src="https://www.youtube.com/embed/x59KTMV1R9E?autoplay=1&rel=0"
                 allow="autoplay; encrypted-media" allowfullscreen></iframe>
         <div class="project-info-row">
@@ -257,6 +269,7 @@
                 </ul>
             </div>
         </div>
+        <h2 class="project-detail-contributions">What I implemented</h2>
         <div class="project-section">
             <div class="project-section-content">
                 <div class="project-section-title">Checkpoint System – Save Points & Progression</div>
@@ -334,12 +347,15 @@
                 </ul>
             </div>
         </div>
+
+        <section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Gameplay architecture</h3><ul><li>Designed the gameplay architecture and integrated the inventory, save, and quest systems.</li><li>Implemented game AI and gameplay UI.</li></ul></div></section>
     </div>
 </div>
 
 <div class="panel" id="project-3">
     <div class="panel__content">
         <a href="#Works" class="project-back-btn"><span class="material-symbols-outlined">arrow_left_alt</span> Go Back</a>
+        <h1 class="project-detail-title">Self</h1>
         <iframe class="project-video" src="https://www.youtube.com/embed/VtV8eRi2Qdg?autoplay=1&rel=0"
                 allow="autoplay; encrypted-media" allowfullscreen></iframe>
         <div class="project-info-row">
@@ -372,6 +388,7 @@
                 </ul>
             </div>
         </div>
+        <h2 class="project-detail-contributions">What I implemented</h2>
         <div class="project-section">
             <div class="project-section-content">
                 <div class="project-section-title">Input Register System – Recording & Playback Framework</div>
@@ -400,6 +417,8 @@
                 threat, forcing them to outsmart their own recorded behavior in order to progress.
             </div>
         </div>
+
+        <section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Gameplay systems</h3><ul><li>Designed the project architecture and implemented character controls, AI, inventory, UI, and core gameplay as the sole programmer.</li></ul></div></section>
     </div>
 </div>
 
@@ -557,8 +576,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.37/fullpage.min.js"
         crossorigin="anonymous"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/projects.js?v=original-cards-1"></script>
-<script src="assets/js/elements.js"></script>
+<script src="assets/js/projects.js?v=project-panels-1"></script>
+<script src="assets/js/elements.js?v=project-panels-1"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         VANTA.NET({

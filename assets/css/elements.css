@@ -346,59 +346,10 @@
     .card.project-card[data-project]:is(:hover, :focus-within) h2 { inset: auto auto 62% 30px; }
 }
 
-.portfolio-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem
-}
-
-.portfolio-modal.open {
-    display: flex
-}
-
-.portfolio-modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: #000d
-}
-
-.portfolio-modal-box {
-    position: relative;
-    width: min(960px, 100%);
-    max-height: 90vh;
-    overflow: auto;
-    background: #111;
-    color: #fff;
-    padding: clamp(1rem, 3vw, 2rem);
-    border-radius: 1rem
-}
-
-.portfolio-modal-close {
-    position: sticky;
-    float: right;
-    top: 0;
-    z-index: 2;
-    background: #222;
-    color: #fff;
-    border: 0;
-    border-radius: 50%;
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.5rem
-}
-
-.preview-media {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16/9;
-    border: 0;
-    margin: 1rem 0;
-    background: #000
-}
+.project-detail-title { margin: 0 0 1.15rem; }
+.project-detail-contributions { margin-top: 2rem; }
+.project-detail-media { display:block; width:100%; aspect-ratio:16/9; border:0; margin-bottom:1.75rem; background:#000; }
+.project-detail-cover { object-fit:contain; max-height: min(52vh, 32rem); }
 
 .preview-gallery {
     display: grid;
@@ -418,17 +369,6 @@
     gap: .5rem
 }
 
-@media(max-width:600px) {
-    .portfolio-modal {
-        padding: .35rem
-    }
-
-    .portfolio-modal-box {
-        max-height: 95dvh;
-        padding: 1rem;
-        border-radius: .6rem
-    }
-}
 
 .container>#all-projects,
 .container>#technical-projects {
@@ -442,3 +382,7 @@ main.container {
     align-items: stretch;
 }
 
+
+.project-trailer .project-detail-media { margin-bottom: .65rem; }
+.project-trailer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1.75rem; }
+.project-trailer-actions [hidden] { display: none; }

@@ -21,19 +21,22 @@
     const data = await res.json();
     targets.forEach(({element, filter}) => {
       const selected = data.filter(filter);
+      const back = element === home ? '#Works' : element === technical ? '#technical-projects' : '#all-projects';
       element.innerHTML = selected.map(p => {
         const img = p.image || p.screenshots?.[0] || '';
-        const panel = element === home && p.panel && document.getElementById(p.panel) ? p.panel :
-          element === all && p.id === 'vuedk' ? 'project-1' :
-          element === all && p.id === 'vudk' ? 'project-2' : '';
+        const native = p.id === 'vuedk' ? 'works.html#project-1' :
+          p.id === 'vudk' ? 'works.html#project-2' : p.panel ? 'index.html#' + p.panel : '';
+        const detail = 'project-detail-' + p.id;
+        const href = native ? native.replace(home ? /^index\.html(?=#)/ : /^works\.html(?=#)/, '') : '#' + detail;
+        if (!native) mountDetail(p, detail, back);
         const framework = p.id === 'vuedk' || p.id === 'vudk';
         return [
           '<div class="col d-flex justify-content-center"><article class="card project-card flex-fill" role="group"',
-          ' aria-label="', esc(p.title), ' project card" data-panel="', esc(panel), '" data-project="', esc(p.id), '">',
+          ' aria-label="', esc(p.title), ' project card" data-project="', esc(p.id), '">',
           img ? '<img class="project-img' + (framework ? ' project-img-contained' : '') + '" src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<div class="project-placeholder" aria-hidden="true"></div>',
           '<div class="card-content project-card">',
           '<h2>', esc(p.title), '</h2><p>', esc(p.description), '</p>',
-          '<a href="#', panel || 'project-preview', '" class="button fnd-out" data-open>Find out more<span class="material-symbols-outlined" aria-hidden="true">arrow_right_alt</span></a>',
+          '<a href="', esc(href), '" class="button fnd-out" data-open>Find out more<span class="material-symbols-outlined" aria-hidden="true">arrow_right_alt</span></a>',
           '</div><script type="application/json" data-props>',
           JSON.stringify(p).replace(/</g, '\\u003c'),
           '</script></article></div>'
@@ -47,10 +50,7 @@
           card.addEventListener('mouseleave', () => img.src = p.image || p.screenshots[0]);
         }
         card.addEventListener('click', e => {
-          if (e.target.closest('[data-open]') && card.dataset.panel) return;
-          if (e.target.closest('[data-open]')) e.preventDefault();
-          if (card.dataset.panel) location.hash = card.dataset.panel;
-          else show(p);
+          if (!e.target.closest('a')) card.querySelector('[data-open]').click();
         });
       });
     });
@@ -58,73 +58,114 @@
     targets.forEach(x => x.element.innerHTML = '<p class="text-white">Projects could not be loaded.</p>')
   }
 
-  function show(p) {
-    let m = document.getElementById('project-preview');
-    if (!m) {
-      m = document.createElement('div');
-      m.id = 'project-preview';
-      m.className = 'portfolio-modal';
-      m.innerHTML = [
-        '<div class="portfolio-modal-backdrop" data-close></div>',
-        '<section class="portfolio-modal-box" role="dialog" aria-modal="true"',
-        ' aria-labelledby="preview-title">',
-        '<button class="portfolio-modal-close" aria-label="Close" data-close>×</button>',
-        '<div id="preview-body"></div></section>'
-      ].join('');
-      document.body.append(m);
-      m.addEventListener('click', e => {
-        if (e.target.hasAttribute('data-close')) close()
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') close()
-      })
-    }
-    const yt = p.gameplay && p.gameplay.includes('youtube.com/embed/'),
-      ytSrc = yt ? p.gameplay + (p.gameplay.includes('?') ? '&' : '?') + 'autoplay=1' : '';
-    const body = m.querySelector('#preview-body');
-    let media = '';
-    if (p.gameplay && p.gameplay.includes('.mp4')) {
-      media = '<video controls autoplay playsinline class="preview-media" poster="' +
-        esc(p.screenshots?.[0] || p.image) + '"><source src="' + esc(p.gameplay) +
-        '" type="video/mp4"></video>';
-    } else if (yt) {
-      media = '<iframe class="preview-media" src="' + esc(ytSrc) + '" title="' +
-        esc(p.title) + ' gameplay" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    } else if ((p.screenshots || []).length) {
-      media = '<div class="preview-gallery">' + p.screenshots.map(u =>
-        '<img src="' + esc(u) + '" alt="' + esc(p.title) + ' gameplay screenshot">'
-      ).join('') + '</div>';
-    }
-    const links = (p.links || []).map(u => {
-      const label = u.includes('github') ? 'GitHub repository' :
-        u.includes('steampowered') ? 'View on Steam' : 'Project link';
-      return '<a class="button fnd-out" href="' + esc(u) +
-        '" target="_blank" rel="noopener">' + label + '</a>';
-    }).join(' ');
-    body.innerHTML = [
-      '<h2 id="preview-title">', esc(p.title), '</h2>', media,
-      '<p>', esc(p.description), '</p>',
-      p.role ? '<p><strong>Role:</strong> ' + esc(p.role) + '</p>' : '',
-      p.status ? '<p><strong>Status:</strong> ' + esc(p.status) + '</p>' : '',
-      '<div class="preview-links">', links, '</div>'
-    ].join('');
-    m.classList.add('open');
-    document.body.classList.add('no-scroll');
-    const v = m.querySelector('video');
-    if (v) v.play().catch(() => {});
-    m.querySelector('[data-close]').focus();
+  function safeUrl(value) {
+    if (!value) return '';
+    try {
+      const url = new URL(value, document.baseURI);
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
   }
 
-  function close() {
-    const m = document.getElementById('project-preview');
-    if (!m) return;
-    m.querySelectorAll('iframe').forEach(x => x.src = 'about:blank');
-    m.querySelectorAll('video').forEach(x => {
-      x.pause();
-      x.removeAttribute('src');
-      x.load()
-    });
-    m.classList.remove('open');
-    document.body.classList.remove('no-scroll')
+  function mountDetail(p, id, back) {
+    if (document.getElementById(id)) return;
+    const element = document.createElement('section');
+    element.className = 'panel dynamic-project-panel';
+    element.id = id;
+    element.setAttribute('aria-labelledby', id + '-title');
+    const video = safeUrl(p.gameplay);
+    const cover = safeUrl(p.screenshots?.[0] || p.image);
+    const media = video && /\.mp4(?:\?|$)/i.test(video) ?
+      '<video class="project-detail-media" controls playsinline preload="none"' +
+      (cover ? ' poster="' + esc(cover) + '"' : '') + ' src="' + esc(video) + '"></video>' :
+      video && /^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\//i.test(video) ?
+      '<iframe class="project-detail-media" loading="lazy" src="' + esc(video) + '" title="' + esc(p.title) +
+      ' gameplay" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>' :
+      cover ? '<img class="project-detail-media project-detail-cover" loading="lazy" src="' + esc(cover) +
+      '" alt="' + esc(p.title) + ' cover">' : '';
+    const sections = (p.contributions || []).filter(s => s.title && s.bullets?.length);
+    const links = (p.links || []).map(safeUrl).filter(Boolean).map(url => {
+      const hostname = new URL(url).hostname;
+      const label = hostname === 'github.com' ? 'GitHub repository' :
+        hostname === 'store.steampowered.com' ? (url.includes('_Demo') ? 'Play the Steam demo' : 'View on Steam') :
+        hostname.endsWith('.itch.io') ? 'View on itch.io' : 'Project link';
+      return '<a class="button fnd-out" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    }).join('');
+    const shots = (p.screenshots || []).map(safeUrl).filter(Boolean);
+    element.innerHTML = [
+      '<div class="panel__content">',
+      '<a href="' + back + '" class="project-back-btn"><span class="material-symbols-outlined" aria-hidden="true">arrow_left_alt</span> Go Back</a>',
+      '<h1 class="project-detail-title" id="' + id + '-title">' + esc(p.title) + '</h1>',
+      media, '<div class="project-info-row"><div class="project-about"><h4>About</h4><p>' + esc(p.description) + '</p></div>',
+      '<div class="project-details"><h4>Info</h4>',
+      p.role ? '<p>' + esc(p.role) + '</p>' : '',
+      p.status ? '<p>' + esc(p.status) + '</p>' : '',
+      links ? '<div class="preview-links">' + links + '</div>' : '', '</div></div>',
+      sections.length ? '<h2 class="project-detail-contributions">What I implemented</h2>' : '',
+      ...sections.map(s => '<section class="project-section"><div class="project-section-content">' +
+        '<h3 class="project-section-title">' + esc(s.title) + '</h3><ul>' +
+        s.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul></div></section>'),
+      shots.length > 1 ? '<section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Media</h3>' +
+        '<div class="preview-gallery">' + shots.map(url => '<img loading="lazy" src="' + esc(url) +
+          '" alt="' + esc(p.title) + ' screenshot">').join('') + '</div></div></section>' : '',
+      '</div>'
+    ].join('');
+    document.body.append(element);
   }
+
+  const steamTrailer = document.querySelector('.project-trailer');
+  if (steamTrailer) {
+    const video = steamTrailer.querySelector('[data-steam-hls]');
+    const play = steamTrailer.querySelector('[data-load-trailer]');
+    const status = steamTrailer.querySelector('[role=status]');
+    let player;
+    const fail = () => {
+      player?.destroy();
+      player = null;
+      status.textContent = 'The trailer is available on Steam.';
+      play.disabled = false;
+      play.hidden = false;
+    };
+    const ready = () => {
+      play.hidden = true;
+      status.textContent = '';
+      video.play().catch(() => video.focus());
+    };
+    const loadHls = () => new Promise((resolve, reject) => {
+      if (window.Hls) return resolve(window.Hls);
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.light.min.js';
+      script.integrity = 'sha384-/BeMujhYypqhHfF/9NoUd/mu4azOqthJxhAorPzxz/v+J/NBslwnsuXAKDjKNGMv';
+      script.crossOrigin = 'anonymous';
+      script.onload = () => window.Hls ? resolve(window.Hls) : reject(Error('HLS unavailable'));
+      script.onerror = reject;
+      document.head.append(script);
+    });
+    play.addEventListener('click', async () => {
+      play.disabled = true;
+      status.textContent = 'Loading trailer…';
+      const source = video.dataset.steamHls;
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = source;
+        video.addEventListener('error', fail, { once: true });
+        ready();
+        return;
+      }
+      try {
+        const Hls = await loadHls();
+        if (!Hls.isSupported()) return fail();
+        player = new Hls({ enableWorker: false });
+        player.on(Hls.Events.MANIFEST_PARSED, ready);
+        player.on(Hls.Events.ERROR, (_, error) => { if (error.fatal) fail(); });
+        player.loadSource(source);
+        player.attachMedia(video);
+      } catch { fail(); }
+    });
+    window.addEventListener('hashchange', () => { if (location.hash !== '#project-1') video.pause(); });
+  }
+
+  window.addEventListener('hashchange', () => {
+    document.querySelectorAll('.dynamic-project-panel video').forEach(video => {
+      if ('#' + video.closest('.dynamic-project-panel').id !== location.hash) video.pause();
+    });
+  });
 })();
