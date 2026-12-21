@@ -331,34 +331,19 @@
         display: block;
     }
 }
-.project-visual {
-    height: 220px;
-    overflow: hidden;
-    background: #151515
-}
+.card.project-card[data-project] { touch-action: manipulation; }
+.card.project-card img.project-img-contained { object-fit: contain; }
+.card.project-card[data-project]:focus-within h2 { inset: auto auto 220px 30px; }
+.card.project-card[data-project]:focus-within p,
+.card.project-card[data-project]:focus-within a { opacity: 1; }
+.card.project-card[data-project] .project-placeholder { position: absolute; inset: 0; background: #171717; }
 
-.project-visual .project-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .35s ease
+@media (max-width: 991.98px) {
+    .card.project-card[data-project]:focus-within h2 { inset: auto auto 290px 30px; }
 }
-
-.project-card[role=button]:hover .project-img {
-    transform: scale(1.035)
-}
-
-.project-placeholder {
-    height: 100%;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    font-size: 1.5rem
-}
-
-.project-card[role=button]:focus-visible {
-    outline: 3px solid #ffc107;
-    outline-offset: 3px
+@media (max-width: 425px) {
+    .card.project-card[data-project] { height: auto; aspect-ratio: 1; }
+    .card.project-card[data-project]:is(:hover, :focus-within) h2 { inset: auto auto 62% 30px; }
 }
 
 .portfolio-modal {
@@ -434,10 +419,6 @@
 }
 
 @media(max-width:600px) {
-    .project-visual {
-        height: 210px
-    }
-
     .portfolio-modal {
         padding: .35rem
     }
@@ -447,10 +428,6 @@
         padding: 1rem;
         border-radius: .6rem
     }
-}
-
-.project-card[role=button] {
-    touch-action: manipulation
 }
 
 .container>#all-projects,
@@ -465,13 +442,3 @@ main.container {
     align-items: stretch;
 }
 
-.project-card[role=group] {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    min-height: 0
-}
-
-.project-card[role=group] .project-visual {
-    position: relative
-}

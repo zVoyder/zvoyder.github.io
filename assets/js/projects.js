@@ -23,42 +23,35 @@
       const selected = data.filter(filter);
       element.innerHTML = selected.map(p => {
         const img = p.image || p.screenshots?.[0] || '';
+        const panel = element === home && p.panel && document.getElementById(p.panel) ? p.panel :
+          element === all && p.id === 'vuedk' ? 'project-1' :
+          element === all && p.id === 'vudk' ? 'project-2' : '';
+        const framework = p.id === 'vuedk' || p.id === 'vudk';
         return [
-          '<div class="col"><article class="card project-card h-100" role="group"',
-          ' aria-label="', esc(p.title), ' project card" tabindex="0" data-project="', esc(p.id), '">',
-          '<div class="project-visual">',
-          img ? '<img class="project-img" src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<div class="project-placeholder">' + esc(p.title) + '</div>',
-          '</div><div class="card-content project-card">',
-          p.status ? '<span class="badge text-bg-warning mb-2">' + esc(p.status) + '</span>' : '',
+          '<div class="col d-flex justify-content-center"><article class="card project-card flex-fill" role="group"',
+          ' aria-label="', esc(p.title), ' project card" data-panel="', esc(panel), '" data-project="', esc(p.id), '">',
+          img ? '<img class="project-img' + (framework ? ' project-img-contained' : '') + '" src="' + esc(img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<div class="project-placeholder" aria-hidden="true"></div>',
+          '<div class="card-content project-card">',
           '<h2>', esc(p.title), '</h2><p>', esc(p.description), '</p>',
-          '<button class="button fnd-out" type="button" data-open="', esc(p.id), '">Find out more</button>',
+          '<a href="#', panel || 'project-preview', '" class="button fnd-out" data-open>Find out more<span class="material-symbols-outlined" aria-hidden="true">arrow_right_alt</span></a>',
           '</div><script type="application/json" data-props>',
           JSON.stringify(p).replace(/</g, '\\u003c'),
           '</script></article></div>'
         ].join('');
       }).join('');
       element.querySelectorAll('[data-project]').forEach(card => {
-      const p = JSON.parse(card.querySelector('[data-props]').textContent),
-        img = card.querySelector('.project-img');
-      if (img && p.gif) {
-        card.addEventListener('mouseenter', () => img.src = p.gif);
-        card.addEventListener('mouseleave', () => img.src = p.image || p.screenshots[0])
-      }
-      card.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
-        if (p.panel) {
-          location.hash = p.panel;
-          return
+        const p = JSON.parse(card.querySelector('[data-props]').textContent);
+        const img = card.querySelector('.project-img');
+        if (img && p.gif) {
+          card.addEventListener('mouseenter', () => img.src = p.gif);
+          card.addEventListener('mouseleave', () => img.src = p.image || p.screenshots[0]);
         }
-        show(p)
-      });
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (p.panel) location.hash = p.panel;
-          else show(p)
-        }
-      })
+        card.addEventListener('click', e => {
+          if (e.target.closest('[data-open]') && card.dataset.panel) return;
+          if (e.target.closest('[data-open]')) e.preventDefault();
+          if (card.dataset.panel) location.hash = card.dataset.panel;
+          else show(p);
+        });
       });
     });
   } catch (e) {
