@@ -381,6 +381,3 @@ main.container {
 }
 
 
-.project-trailer .project-detail-media { margin-bottom: .65rem; }
-.project-trailer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1.75rem; }
-.project-trailer-actions [hidden] { display: none; }

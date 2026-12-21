@@ -7,7 +7,7 @@
 
     <link rel="icon" href="assets/images/Logo/Logo_DF_NoBackground.png" type="image/png">
     <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/elements.css?v=project-panels-2">
+    <link rel="stylesheet" href="assets/css/elements.css?v=project-panels-3">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
     <link rel="stylesheet"
@@ -108,14 +108,7 @@
 <div class="panel" id="project-1">
     <div class="panel__content">
         <a href="#Works" class="project-back-btn"><span class="material-symbols-outlined">arrow_left_alt</span> Go Back</a>
-                <div class="project-trailer">
-            <video class="project-detail-media" controls playsinline preload="none" poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257373667/ffa6757a6ad41ef02d4db68212360ac9ae78ad55/movie_600x337.jpg?t=1783771272" data-steam-hls="https://video.akamai.steamstatic.com/store_trailers/4825940/1582824589/446a985aab7908202947c34bfa779db693a597bb/1783606626/hls_264_master.m3u8?t=1783771272" aria-label="Negative Edge Demo gameplay trailer"></video>
-            <div class="project-trailer-actions">
-                <button class="button default-page-link" type="button" data-load-trailer>Play gameplay trailer</button>
-                <a class="button default-page-link" href="https://store.steampowered.com/app/4825940/Negative_Edge_Demo/" target="_blank" rel="noopener noreferrer">Watch on Steam</a>
-                <span class="project-trailer-status" role="status"></span>
-            </div>
-        </div>
+                <iframe class="project-video" src="https://www.youtube-nocookie.com/embed/VrhL2W6CBlg?rel=0" title="Negative Edge - Demo Gameplay Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         <div class="project-info-row">
             <div class="project-about">
                 <h4>About</h4>
@@ -145,6 +138,9 @@
                             <a href="https://villains-studio.itch.io/the-negative-edge" target="_blank">
                                 <img src="assets/images/Logo/itch-logo.png" alt="Itch.io"
                                      class="logo-link project-logo-link">
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=VrhL2W6CBlg" target="_blank" rel="noopener noreferrer" aria-label="Watch gameplay on YouTube" title="Watch gameplay on YouTube">
+                                <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
                             </a>
                         </div>
                     </li>
@@ -570,8 +566,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.37/fullpage.min.js"
         crossorigin="anonymous"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/projects.js?v=project-panels-2"></script>
-<script src="assets/js/elements.js?v=project-panels-2"></script>
+<script src="assets/js/projects.js?v=project-panels-3"></script>
+<script src="assets/js/elements.js?v=project-panels-3"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         VANTA.NET({

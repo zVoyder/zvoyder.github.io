@@ -117,57 +117,6 @@
     document.body.append(element);
   }
 
-  const steamTrailer = document.querySelector('.project-trailer');
-  if (steamTrailer) {
-    const video = steamTrailer.querySelector('[data-steam-hls]');
-    const play = steamTrailer.querySelector('[data-load-trailer]');
-    const status = steamTrailer.querySelector('[role=status]');
-    let player;
-    const fail = () => {
-      player?.destroy();
-      player = null;
-      status.textContent = 'The trailer is available on Steam.';
-      play.disabled = false;
-      play.hidden = false;
-    };
-    const ready = () => {
-      play.hidden = true;
-      status.textContent = '';
-      video.play().catch(() => video.focus());
-    };
-    const loadHls = () => new Promise((resolve, reject) => {
-      if (window.Hls) return resolve(window.Hls);
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.light.min.js';
-      script.integrity = 'sha384-/BeMujhYypqhHfF/9NoUd/mu4azOqthJxhAorPzxz/v+J/NBslwnsuXAKDjKNGMv';
-      script.crossOrigin = 'anonymous';
-      script.onload = () => window.Hls ? resolve(window.Hls) : reject(Error('HLS unavailable'));
-      script.onerror = reject;
-      document.head.append(script);
-    });
-    play.addEventListener('click', async () => {
-      play.disabled = true;
-      status.textContent = 'Loading trailer…';
-      const source = video.dataset.steamHls;
-      if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = source;
-        video.addEventListener('error', fail, { once: true });
-        ready();
-        return;
-      }
-      try {
-        const Hls = await loadHls();
-        if (!Hls.isSupported()) return fail();
-        player = new Hls({ enableWorker: false });
-        player.on(Hls.Events.MANIFEST_PARSED, ready);
-        player.on(Hls.Events.ERROR, (_, error) => { if (error.fatal) fail(); });
-        player.loadSource(source);
-        player.attachMedia(video);
-      } catch { fail(); }
-    });
-    window.addEventListener('hashchange', () => { if (location.hash !== '#project-1') video.pause(); });
-  }
-
   window.addEventListener('hashchange', () => {
     document.querySelectorAll('.dynamic-project-panel video').forEach(video => {
       if ('#' + video.closest('.dynamic-project-panel').id !== location.hash) video.pause();
