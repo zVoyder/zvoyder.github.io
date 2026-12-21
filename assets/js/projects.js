@@ -4,7 +4,7 @@
     technical = document.getElementById('technical-projects'),
     targets = [
       {element: home, filter: p => p.featured},
-      {element: all, filter: p => p.id !== 'astart-pathfinding'},
+      {element: all, filter: p => !p.featured && p.id !== 'astart-pathfinding'},
       {element: technical, filter: p => p.id === 'astart-pathfinding'}
     ].filter(x => x.element);
   if (!targets.length) return;
@@ -68,19 +68,19 @@
 
   function mountDetail(p, id, back) {
     if (document.getElementById(id)) return;
-    const element = document.createElement('section');
+    const element = document.createElement('div');
     element.className = 'panel dynamic-project-panel';
     element.id = id;
     element.setAttribute('aria-labelledby', id + '-title');
     const video = safeUrl(p.gameplay);
     const cover = safeUrl(p.screenshots?.[0] || p.image);
     const media = video && /\.mp4(?:\?|$)/i.test(video) ?
-      '<video class="project-detail-media" controls playsinline preload="none"' +
+      '<video class="project-video" controls playsinline preload="none"' +
       (cover ? ' poster="' + esc(cover) + '"' : '') + ' src="' + esc(video) + '"></video>' :
       video && /^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\//i.test(video) ?
-      '<iframe class="project-detail-media" loading="lazy" src="' + esc(video) + '" title="' + esc(p.title) +
+      '<iframe class="project-video" loading="lazy" src="' + esc(video) + '" title="' + esc(p.title) +
       ' gameplay" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>' :
-      cover ? '<img class="project-detail-media project-detail-cover" loading="lazy" src="' + esc(cover) +
+      cover ? '<img class="project-video project-detail-cover" loading="lazy" src="' + esc(cover) +
       '" alt="' + esc(p.title) + ' cover">' : '';
     const sections = (p.contributions || []).filter(s => s.title && s.bullets?.length);
     const links = (p.links || []).map(safeUrl).filter(Boolean).map(url => {
@@ -88,25 +88,30 @@
       const label = hostname === 'github.com' ? 'GitHub repository' :
         hostname === 'store.steampowered.com' ? (url.includes('_Demo') ? 'Play the Steam demo' : 'View on Steam') :
         hostname.endsWith('.itch.io') ? 'View on itch.io' : 'Project link';
-      return '<a class="button fnd-out" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      const icon = hostname === 'store.steampowered.com' ? 'assets/images/Logo/steam_logo.png' :
+        hostname.endsWith('.itch.io') ? 'assets/images/Logo/itch-logo.png' :
+        hostname === 'github.com' ? 'assets/images/Logo/github-white-icon.png' : '';
+      return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(label) + '">' +
+        (icon ? '<img src="' + icon + '" alt="' + esc(label) + '" class="logo-link project-logo-link">' :
+          '<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>') + '</a>';
     }).join('');
     const shots = (p.screenshots || []).map(safeUrl).filter(Boolean);
     element.innerHTML = [
       '<div class="panel__content">',
       '<a href="' + back + '" class="project-back-btn"><span class="material-symbols-outlined" aria-hidden="true">arrow_left_alt</span> Go Back</a>',
-      '<h1 class="project-detail-title" id="' + id + '-title">' + esc(p.title) + '</h1>',
+      '<h1 class="visually-hidden" id="' + id + '-title">' + esc(p.title) + '</h1>',
       media, '<div class="project-info-row"><div class="project-about"><h4>About</h4><p>' + esc(p.description) + '</p></div>',
-      '<div class="project-details"><h4>Info</h4>',
-      p.role ? '<p>' + esc(p.role) + '</p>' : '',
-      p.status ? '<p>' + esc(p.status) + '</p>' : '',
-      links ? '<div class="preview-links">' + links + '</div>' : '', '</div></div>',
-      sections.length ? '<h2 class="project-detail-contributions">What I implemented</h2>' : '',
-      ...sections.map(s => '<section class="project-section"><div class="project-section-content">' +
-        '<h3 class="project-section-title">' + esc(s.title) + '</h3><ul>' +
-        s.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul></div></section>'),
-      shots.length > 1 ? '<section class="project-section"><div class="project-section-content"><h3 class="project-section-title">Media</h3>' +
+      '<div class="project-details"><h4>Info</h4><ul>',
+      p.role ? '<li><span class="material-symbols-outlined">badge</span>' + esc(p.role) + '</li>' : '',
+      p.status ? '<li><span class="material-symbols-outlined">schedule</span>' + esc(p.status) + '</li>' : '',
+      links ? '<li><span class="material-symbols-outlined">link</span><div class="d-flex align-items-center project-links-box">' + links + '</div></li>' : '',
+      '</ul></div></div>',
+      ...sections.map(s => '<div class="project-section"><div class="project-section-content">' +
+        '<div class="project-section-title">' + esc(s.title) + '</div><ul>' +
+        s.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul></div></div>'),
+      shots.length > 1 ? '<div class="project-section"><div class="project-section-content"><div class="project-section-title">Media</div>' +
         '<div class="preview-gallery">' + shots.map(url => '<img loading="lazy" src="' + esc(url) +
-          '" alt="' + esc(p.title) + ' screenshot">').join('') + '</div></div></section>' : '',
+          '" alt="' + esc(p.title) + ' screenshot">').join('') + '</div></div></div>' : '',
       '</div>'
     ].join('');
     document.body.append(element);

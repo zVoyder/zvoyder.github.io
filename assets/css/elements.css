@@ -346,8 +346,6 @@
     .card.project-card[data-project]:is(:hover, :focus-within) h2 { inset: auto auto 62% 30px; }
 }
 
-.project-detail-title { margin: 0 0 1.15rem; }
-.project-detail-contributions { margin-top: 2rem; }
 .project-detail-media { display:block; width:100%; aspect-ratio:16/9; border:0; margin-bottom:1.75rem; background:#000; }
 .project-detail-cover { object-fit:contain; max-height: min(52vh, 32rem); }
 
